@@ -1,15 +1,8 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { playfair, inter } from "./fonts";
+import Navbar from "@/components/Navbar.jsx";
+import Footer from "@/components/Footer.jsx";
+import { AppProvider } from "@/context/ProductContext.jsx";
 
 export const metadata = {
   title: "Create Next App",
@@ -20,9 +13,17 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`h-full antialiased ${playfair.variable} ${inter.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        className={`min-h-full flex flex-col bg-[#F8F5F0] ${inter.className}`}
+      >
+        <AppProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </AppProvider>
+      </body>
     </html>
   );
 }
