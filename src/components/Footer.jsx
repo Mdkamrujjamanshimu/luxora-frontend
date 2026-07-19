@@ -14,7 +14,7 @@ const Footer = () => {
   const { categories } = useProductContext();
 
   return (
-    <footer className=" w-full bg-[#0B0B0B] text-[#F5F5F5] border-t border-[#1A1A1A] py-14 px-4 max-[420px]:px-2 ">
+    <footer className="mt-8 w-full bg-[#0B0B0B] text-[#F5F5F5] border-t border-[#1A1A1A] py-14 px-4 max-[420px]:px-2 ">
       <div className="container">
         <div className="w-full flex flex-col gap-3">
           {/* Footer Subscription */}

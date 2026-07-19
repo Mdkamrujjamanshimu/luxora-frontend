@@ -29,65 +29,83 @@ const CategorySec = () => {
   const { categories, dispatch } = useProductContext();
 
   return (
-    <section className="py-4 container px-4">
-      {/* Heading */}
+    <section className="relative overflow-hidden py-10">
+      <div className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-[#C89B5B]/15 blur-3xl sm:-left-24 sm:top-12 sm:h-72 sm:w-72" />
+      <div className="pointer-events-none absolute -right-16 bottom-4 h-48 w-48 rounded-full bg-[#E8C48A]/15 blur-3xl sm:-right-24 sm:bottom-6 sm:h-72 sm:w-72" />
 
-      <div className="flex items-center mb-4">
-        <h2 className="text-3xl max-[460px]:text-2xl font-semibold">Shop by Category</h2>
-      </div>
+      <div className="container mx-auto px-4 sm:px-5 lg:px-6">
+        <div className="mb-8 max-w-3xl">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C89B5B]/20 bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B6914] shadow-[0_8px_30px_rgba(200,155,91,0.1)] backdrop-blur-md sm:text-xs">
+            luxury categories
+          </div>
 
-      {/* Cards */}
+          <h2
+            className="heading-font font-semibold tracking-tight text-[#1a1510]"
+            style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
+          >
+            Shop by Category
+          </h2>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {categories
-          .filter((item) => item.name !== "all")
-          .map((item) => (
-            <div
-              key={item.name}
-              onClick={() =>
-                dispatch({
-                  type: "FILTER_BY_CATEGORY",
-                  payload: item.name,
-                })
-              }
-              className="group relative h-[260px] overflow-hidden rounded-3xl cursor-pointer shadow-md"
-            >
-              {/* Image */}
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
+            Explore premium product families designed for style, comfort, and
+            everyday ease.
+          </p>
+        </div>
 
-              <Image
-                src={
-                  categoryImages[item.name] || "/images/categories/default.jpg"
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categories
+            .filter((item) => item.name !== "all")
+            .map((item) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() =>
+                  dispatch({
+                    type: "FILTER_BY_CATEGORY",
+                    payload: item.name,
+                  })
                 }
-                alt={item.name}
-                fill
-                className="object-cover duration-500 group-hover:scale-110"
-              />
-
-              {/* Overlay */}
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-              {/* Icon */}
-
-              <div className="absolute bottom-24 left-1/2 -translate-x-1/2">
-                <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-amber-600 shadow-lg">
-                  {categoryIcons[item.name]}
+                className="group relative overflow-hidden rounded-[24px] border border-black/[0.04] bg-white/85 shadow-[0_10px_40px_rgba(15,15,15,0.06)] backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(200,155,91,0.16)] focus:outline-none focus:ring-2 focus:ring-[#C89B5B]/30"
+              >
+                <div className="relative h-56 overflow-hidden sm:h-60">
+                  <Image
+                    src={
+                      categoryImages[item.name] ||
+                      "/images/categories/default.jpg"
+                    }
+                    alt={item.name}
+                    fill
+                    className="object-cover transition duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
                 </div>
-              </div>
 
-              {/* Text */}
+                <div className="relative px-5 pb-6 pt-5">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1a1510] shadow-[0_8px_30px_rgba(0,0,0,0.05)] backdrop-blur-sm">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#C89B5B]/10 text-[#C89B5B] shadow-sm">
+                      {categoryIcons[item.name]}
+                    </span>
+                    {item.name}
+                  </div>
 
-              <div className="absolute bottom-8 left-0 right-0 text-center text-white">
-                <h3 className="text-2xl font-semibold capitalize">
-                  {item.name}
-                </h3>
+                  <div className="flex items-end justify-between gap-4">
+                    <div>
+                      <p className="text-2xl font-semibold text-[#1a1510] capitalize">
+                        {item.name}
+                      </p>
+                      <p className="mt-1 text-sm text-gray-500">
+                        {item.totalProducts}+ products
+                      </p>
+                    </div>
 
-                <p className="text-sm text-gray-200 mt-1">
-                  {item.totalProducts}+ Products
-                </p>
-              </div>
-            </div>
-          ))}
+                    <span className="rounded-full border border-[#C89B5B]/25 bg-[#C89B5B]/10 px-3 py-2 text-[11px] uppercase tracking-[0.18em] text-[#8B6914] shadow-sm">
+                      Browse
+                    </span>
+                  </div>
+                </div>
+              </button>
+            ))}
+        </div>
       </div>
     </section>
   );
