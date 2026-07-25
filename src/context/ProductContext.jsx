@@ -13,6 +13,7 @@ const initialState = {
   products: [],
   filteredProducts: [],
   categories: [],
+  filteredProductsByCategory: [],
 };
 
 const AppProvider = ({ children }) => {

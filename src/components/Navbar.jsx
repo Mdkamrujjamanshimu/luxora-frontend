@@ -19,8 +19,7 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const headerRef = useRef();
   const pathname = usePathname();
-  const isCategoryPage = pathname.startsWith("/category");
-  console.log(categories.name);
+  const isCategoryPage = pathname.startsWith("/categories");
 
   useEffect(() => {
     const handleResize = () => {
@@ -90,12 +89,14 @@ const Navbar = () => {
                 <ul className="absolute top-11 left-0 opacity-0 translate-y-3 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 bg-white/95 backdrop-blur-xl border border-black/5 rounded-xl shadow-xl p-4">
                   {/* capitalize text-sm p-3 hover:bg-black/5 rounded-sm */}
                   {categories.map((category, index) => (
-                    <li
-                      key={index}
-                      className="px-10 py-3 capitalize text-[13px] tracking-wide border-t border-black/5 hover:bg-black/[0.02] hover:pl-12 cursor-pointer transition-all duration-300"
-                    >
-                      <Link href={`/category/${category.name}`}>{category.name}</Link>
-                    </li>
+                    <Link key={index} href={`/categories/${category.name}`}>
+                      <li
+                        key={index}
+                        className="px-10 py-3 capitalize text-[13px] tracking-wide border-t border-black/5 hover:bg-black/[0.02] hover:pl-12 cursor-pointer transition-all duration-300"
+                      >
+                        {category.name}
+                      </li>
+                    </Link>
                   ))}
                 </ul>
               </li>
@@ -253,12 +254,15 @@ const Navbar = () => {
               >
                 <ul className="bg-neutral-50">
                   {categories.map((category, index) => (
-                    <li
+                    <Link
+                      onClick={() => setIsOpen(false)}
                       key={index}
-                      className="px-10 py-3 capitalize text-[13px] tracking-wide border-t border-black/5 hover:bg-black/[0.02] hover:pl-12 cursor-pointer transition-all duration-300"
+                      href={`/categories/${category.name}`}
                     >
-                      {category.name}
-                    </li>
+                      <li className="px-10 py-3 capitalize text-[13px] tracking-wide border-t border-black/5 hover:bg-black/[0.02] hover:pl-12 cursor-pointer transition-all duration-300">
+                        {category.name}
+                      </li>
+                    </Link>
                   ))}
                 </ul>
               </div>

@@ -14,12 +14,11 @@ const productReducer = (state, action) => {
         isError: true,
       };
 
-    case "SET_API_DATA":
+    case "SET_API_DATA": {
       const products = action.payload;
 
-      //! Get unique categories from products
       const uniqueCategory = [
-        // "all",
+        "all",
         ...new Set(products.map((items) => items.category)),
       ];
 
@@ -31,16 +30,24 @@ const productReducer = (state, action) => {
         };
       });
 
+      const selectedCategory = state.selectedCategory || "all";
+      const filteredData =
+        selectedCategory === "all"
+          ? products
+          : products.filter((product) => product.category === selectedCategory);
+
       return {
         ...state,
         isLoading: false,
         isError: false,
         products,
-        filteredProducts: products,
+        filteredProducts: filteredData,
+        filteredProductsByCategory: filteredData,
         categories,
       };
+    }
 
-    case "FILTER_BY_CATEGORY":
+    case "FILTER_BY_CATEGORY": {
       const category = action.payload;
       let filteredData;
       if (category === "all") {
@@ -52,8 +59,13 @@ const productReducer = (state, action) => {
       }
       return {
         ...state,
-        filteredProducts: filteredData,
+        isLoading: false,
+        isError: false,
+        selectedCategory: category,
+        // filteredProducts: filteredData,
+        filteredProductsByCategory: filteredData,
       };
+    }
 
     default:
       return state;

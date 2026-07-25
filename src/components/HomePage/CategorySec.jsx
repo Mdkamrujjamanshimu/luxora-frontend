@@ -1,15 +1,13 @@
 "use client";
-
 import Image from "next/image";
 import {
   LuShoppingBag,
   LuSparkles,
   LuSofa,
   LuShoppingBasket,
-  LuGrid2X2,
 } from "react-icons/lu";
-
 import { useProductContext } from "@/context/ProductContext";
+import Link from "next/link";
 
 const categoryImages = {
   beauty: "/images/categories/beautyCategory.png",
@@ -26,7 +24,7 @@ const categoryIcons = {
 };
 
 const CategorySec = () => {
-  const { categories, dispatch } = useProductContext();
+  const { categories } = useProductContext();
 
   return (
     <section className="relative overflow-hidden py-10">
@@ -34,6 +32,7 @@ const CategorySec = () => {
       <div className="pointer-events-none absolute -right-16 bottom-4 h-48 w-48 rounded-full bg-[#E8C48A]/15 blur-3xl sm:-right-24 sm:bottom-6 sm:h-72 sm:w-72" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-5 lg:px-6">
+        {/* Category Title */}
         <div className="mb-8 max-w-2xl text-center sm:text-left">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C89B5B]/20 bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B6914] shadow-[0_8px_30px_rgba(200,155,91,0.1)] backdrop-blur-md sm:text-xs">
             luxury categories
@@ -49,19 +48,14 @@ const CategorySec = () => {
           </p>
         </div>
 
+        {/* Category Grid */}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {categories
             .filter((item) => item.name !== "all")
             .map((item) => (
-              <button
+              <Link
                 key={item.name}
-                type="button"
-                onClick={() =>
-                  dispatch({
-                    type: "FILTER_BY_CATEGORY",
-                    payload: item.name,
-                  })
-                }
+                href={`/categories/${item.name}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-black/[0.04] bg-white/85 shadow-[0_10px_40px_rgba(15,15,15,0.06)] backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(200,155,91,0.16)] focus:outline-none focus:ring-2 focus:ring-[#C89B5B]/30"
               >
                 <div className="relative h-52 overflow-hidden sm:h-56">
@@ -100,7 +94,7 @@ const CategorySec = () => {
                     </span>
                   </div>
                 </div>
-              </button>
+              </Link>
             ))}
         </div>
       </div>
