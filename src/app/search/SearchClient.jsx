@@ -25,7 +25,7 @@ const SearchClient = () => {
   }, [products, query]);
 
   return (
-    <section className="min-h-screen bg-[linear-gradient(135deg,#fdf8ef_0%,#f8efe2_45%,#fefcf8_100%)] px-4 py-8 sm:px-5 lg:px-6">
+    <section className="min-h-screen bg-[linear-gradient(135deg,#fdf8ef_0%,#f8efe2_45%,#fefcf8_100%)] px-4 py-8">
       <div className="container mx-auto">
         <div className="mb-6 flex items-center gap-2 text-sm text-gray-500">
           <Link
