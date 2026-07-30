@@ -32,7 +32,7 @@ const CartPage = () => {
   }, [cart]);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#F8F5F0] via-white to-[#F4EDE6] px-4 pb-16 pt-28 text-[#1A1510]">
+    <main className="min-h-screen bg-gradient-to-b from-[#F8F5F0] via-white to-[#F4EDE6] px-4 py-8 text-[#1A1510]">
       <div className="mx-auto max-w-7xl">
         <section className="mb-8 overflow-hidden rounded-[2rem] border border-black/5 bg-white/90 p-6 shadow-[0_25px_70px_rgba(15,15,15,0.06)] backdrop-blur-sm sm:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
