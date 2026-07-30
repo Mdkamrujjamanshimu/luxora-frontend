@@ -30,7 +30,7 @@ const Page = () => {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#f8f5f0] py-8 sm:py-10 lg:py-14">
+    <section className="relative overflow-hidden bg-[#f8f5f0] py-8">
       <div className="pointer-events-none absolute -left-16 top-10 h-52 w-52 rounded-full bg-[#C89B5B]/15 blur-3xl" />
       <div className="pointer-events-none absolute -right-14 bottom-10 h-60 w-60 rounded-full bg-[#E8C48A]/15 blur-3xl" />
 
