@@ -48,7 +48,7 @@ const CategoryPage = () => {
       : `Discover elevated ${displayCategory.toLowerCase()} pieces crafted for modern living and timeless taste.`;
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fdf8ef_0%,#f8efe2_45%,#fefcf8_100%)] py-8 sm:py-10 lg:py-14">
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fdf8ef_0%,#f8efe2_45%,#fefcf8_100%)] py-8">
       <div className="pointer-events-none absolute -left-16 top-10 h-56 w-56 rounded-full bg-[#C89B5B]/12 blur-3xl sm:h-72 sm:w-72" />
       <div className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-[#E8C48A]/20 blur-3xl sm:h-80 sm:w-80" />
 
