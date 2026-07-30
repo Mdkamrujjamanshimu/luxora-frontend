@@ -4,7 +4,9 @@ const resolveImageUrl = (value) => {
   }
 
   if (value && typeof value === "object") {
-    return value.url || value.src || value.thumbnail || "/images/placeholder.png";
+    return (
+      value.url || value.src || value.thumbnail || "/images/placeholder.png"
+    );
   }
 
   return "/images/placeholder.png";
@@ -105,6 +107,21 @@ const cartReducer = (state, action) => {
         ...state,
         cart: updatedCart,
       };
+    }
+
+    case "SET_ITEM_AMOUNT": {
+      const { id, amount } = action.payload;
+      let updatedCart = state.cart.map((curElem) => {
+        if (curElem.id === id) {
+          let newAmount = amount;
+          if (newAmount < 1) newAmount = 1;
+          if (curElem.stock && newAmount > curElem.stock)
+            newAmount = curElem.stock;
+          return { ...curElem, amount: newAmount };
+        }
+        return curElem;
+      });
+      return { ...state, cart: updatedCart };
     }
 
     case "CLEAR_CART":

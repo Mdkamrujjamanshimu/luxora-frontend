@@ -3,6 +3,7 @@ import { LuShoppingCart, LuStar } from "react-icons/lu";
 import Image from "next/image";
 import Link from "next/link";
 import { useCartContext } from "@/context/CartContext";
+import { useToast } from "@/context/ToastContext.jsx";
 
 const calculateDiscount = (price, originalPrice) => {
   if (!originalPrice || originalPrice === 0) return 0;
@@ -11,6 +12,7 @@ const calculateDiscount = (price, originalPrice) => {
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCartContext();
+  const { showToast } = useToast();
   const [isAdded, setIsAdded] = useState(false);
   const originalPrice = product.originalPrice || product.price * 1.3;
   const discount = calculateDiscount(product.price, originalPrice);
@@ -34,6 +36,7 @@ const ProductCard = ({ product }) => {
     );
 
     setIsAdded(true);
+    showToast(`1 × ${product.title} added to cart`, { type: "success" });
     setTimeout(() => setIsAdded(false), 1200);
   };
 

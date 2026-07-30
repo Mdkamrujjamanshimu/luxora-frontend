@@ -4,7 +4,6 @@ import reducer from "@/reducer/cartReducer.jsx";
 
 const CartContext = createContext();
 
-
 const getLocalCartData = () => {
   if (typeof window !== "undefined") {
     const localCart = localStorage.getItem("cart");
@@ -45,6 +44,10 @@ const CartProvider = ({ children }) => {
     dispatch({ type: "CLEAR_CART" });
   };
 
+  const setItemAmount = (id, amount) => {
+    dispatch({ type: "SET_ITEM_AMOUNT", payload: { id, amount } });
+  };
+
   //!   SAVE CART DATA TO LOCALSTORAGE
   useEffect(() => {
     dispatch({ type: "CART_TOTAL_ITEM" });
@@ -68,6 +71,7 @@ const CartProvider = ({ children }) => {
         increment,
         decrement,
         clearCart,
+        setItemAmount,
       }}
     >
       {children}
