@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { AiOutlineUser } from "react-icons/ai";
+import { AiOutlineUser, AiOutlineLogout } from "react-icons/ai";
 import { IoCartOutline } from "react-icons/io5";
 import { IoSearchOutline } from "react-icons/io5";
 import { IoMdClose } from "react-icons/io";
@@ -21,6 +21,7 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [currentUser, setCurrentUser] = useState(null);
   const headerRef = useRef();
   const pathname = usePathname();
   const router = useRouter();
@@ -59,11 +60,36 @@ const Navbar = () => {
       }
     };
 
+    const syncSession = () => {
+      if (typeof window === "undefined") return;
+
+      const savedSession = JSON.parse(
+        sessionStorage.getItem("luxora_session") || "null",
+      );
+      setCurrentUser(savedSession);
+    };
+
     handleResize();
+    syncSession();
 
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("storage", syncSession);
+    window.addEventListener("luxora-session-change", syncSession);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("storage", syncSession);
+      window.removeEventListener("luxora-session-change", syncSession);
+    };
   }, []);
+
+  const handleLogout = () => {
+    if (typeof window === "undefined") return;
+    sessionStorage.removeItem("luxora_session");
+    setCurrentUser(null);
+    window.dispatchEvent(new Event("luxora-session-change"));
+    router.push("/");
+  };
 
   return (
     <header>
@@ -85,7 +111,7 @@ const Navbar = () => {
 
           {/* Navbar */}
 
-          <nav className="max-[800px]:hidden">
+          <nav className="max-[880px]:hidden">
             <ul className="flex items-center justify-between gap-6 capitalize text-[#0f0f0f] text-sm tracking-wide">
               <li
                 className={`${pathname === "/" ? "text-[#C89B5B]" : "hover:text-[#C89B5B]"} relative transition-colors duration-300 cursor-pointer p-3`}
@@ -130,6 +156,16 @@ const Navbar = () => {
                     </Link>
                   ))}
                 </ul>
+              </li>
+              <li
+                className={`${pathname === "/orders" ? "text-[#C89B5B]" : "hover:text-[#C89B5B]"} relative transition-colors duration-300 cursor-pointer p-3`}
+              >
+                <Link
+                  href={"/orders"}
+                  className="relative after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-0 after:bg-[#C89B5B] after:transition-all hover:after:w-full"
+                >
+                  orders
+                </Link>
               </li>
             </ul>
           </nav>
@@ -204,10 +240,21 @@ const Navbar = () => {
               </span>
             </div>
             {/* Authentication */}
-            <div className="">
-              <Link href={"/login"}>
-                <AiOutlineUser className="text-2xl text-black transition-all duration-300 hover:text-[#C89B5B] hover:scale-110" />
-              </Link>
+            <div className="flex items-center gap-3">
+              {currentUser ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="relative"
+                  aria-label="Logout"
+                >
+                  <AiOutlineLogout className="text-2xl text-black transition-all duration-300 hover:text-[#C89B5B] hover:scale-110" />
+                </button>
+              ) : (
+                <Link href={"/login"} className="relative">
+                  <AiOutlineUser className="text-2xl text-black transition-all duration-300 hover:text-[#C89B5B] hover:scale-110" />
+                </Link>
+              )}
             </div>
             {/* Cart */}
             <div className="">
@@ -219,7 +266,7 @@ const Navbar = () => {
               </Link>
             </div>
             {/* Hamburger Menu */}
-            <div className="max-[800px]:block hidden">
+            <div className="max-[880px]:block hidden">
               <span onClick={() => setIsOpen(!isOpen)}>
                 {isOpen ? (
                   <AiOutlineClose className="text-2xl text-black transition-all duration-300 hover:text-[#C89B5B] hover:scale-110" />
@@ -424,6 +471,16 @@ const Navbar = () => {
                 className="block px-6 py-5 uppercase tracking-[0.15em] text-[12px] font-medium border-b border-black/5 hover:bg-black/[0.02] transition-all duration-300"
               >
                 Cart ({total_item})
+              </Link>
+            </li>
+
+            <li>
+              <Link
+                href="/orders"
+                onClick={() => setIsOpen(false)}
+                className="block px-6 py-5 uppercase tracking-[0.15em] text-[12px] font-medium border-b border-black/5 hover:bg-black/[0.02] transition-all duration-300"
+              >
+                Orders
               </Link>
             </li>
           </ul>

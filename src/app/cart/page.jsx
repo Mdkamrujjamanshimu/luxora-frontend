@@ -223,9 +223,12 @@ const CartPage = () => {
                   </div>
                 </div>
 
-                <button className="mt-8 w-full rounded-full bg-[#C89B5B] px-4 py-3 text-sm font-semibold text-[#1A1510] transition duration-300 hover:bg-[#D9B07A]">
+                <Link
+                  href="/checkout"
+                  className="mt-8 block w-full rounded-full bg-[#C89B5B] px-4 py-3 text-center text-sm font-semibold text-[#1A1510] transition duration-300 hover:bg-[#D9B07A]"
+                >
                   Proceed to checkout
-                </button>
+                </Link>
 
                 <div className="mt-6 rounded-3xl border border-white/10 bg-white/10 p-5 text-sm leading-7 text-white/75">
                   <p className="font-semibold text-white">
